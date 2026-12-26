@@ -1587,6 +1587,8 @@ Useful for raid farms on MC 1.21+ servers.
 
 
 
+
+
 Modes:
 
 * `effectAndRaid`: drink potion when no omen effect or raid is active
@@ -1608,6 +1610,8 @@ if `consumeFullOmenStack` is disabled, a single omen potion will be left per sta
   ```autoOmen consumeFullOmenStack on/off```
 
   ```autoOmen constantMode delay <ticks>```
+
+  ```autoOmen drinkTimeout <ticks>```
 
 
 ### autoReconnect

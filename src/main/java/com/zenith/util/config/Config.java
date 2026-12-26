@@ -454,6 +454,7 @@ public final class Config {
                 public boolean consumeFullOmenStack = true;
                 public Mode mode = Mode.EFFECT_AND_RAID_INACTIVE;
                 public int constantTicks = 2000;
+                public int drinkTimeout = 50;
 
                 public enum Mode {
                     EFFECT_AND_RAID_INACTIVE,

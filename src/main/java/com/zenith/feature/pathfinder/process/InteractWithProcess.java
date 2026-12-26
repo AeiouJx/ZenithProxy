@@ -561,7 +561,9 @@ public class InteractWithProcess extends BaritoneProcessHelper {
                 return new PathingCommand(null, PathingCommandType.REQUEST_PAUSE);
             }
             // todo: some antistuck func here
-            int rangeSq = Math.max(2, ((int) Math.pow(BOT.getBlockReachDistance() - 1, 2)));
+            // A storage platform can be interacted with from the BOT's standing spot. Keep a small positive
+            // margin around the target block so pathing does not reject a valid nearby interaction position.
+            int rangeSq = Math.max(2, ((int) Math.pow(BOT.getBlockReachDistance() + 1, 2)));
             return new PathingCommand(new GoalNear(x, y, z, rangeSq), PathingCommandType.REVALIDATE_GOAL_AND_PATH);
         }
 

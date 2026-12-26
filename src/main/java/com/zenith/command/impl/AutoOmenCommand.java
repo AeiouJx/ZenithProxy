@@ -28,6 +28,7 @@ public class AutoOmenCommand extends Command {
 
                 Useful for raid farms on MC 1.21+ servers.
 
+
                 Modes:
                 * `effectAndRaid`: drink potion when no omen effect or raid is active
                 * `effect`: drink potion when no omen effect is active
@@ -39,7 +40,8 @@ public class AutoOmenCommand extends Command {
                 "on/off",
                 "mode <effectAndRaid/effect/constant>",
                 "consumeFullOmenStack on/off",
-                "constantMode delay <ticks>"
+                "constantMode delay <ticks>",
+                "drinkTimeout <ticks>"
             )
             .build();
     }
@@ -67,7 +69,12 @@ public class AutoOmenCommand extends Command {
                 CONFIG.client.extra.autoOmen.constantTicks = getInteger(c, "delay");
                 c.getSource().getEmbed()
                     .title("Constant Mode Delay Set");
-            }))));
+            }))))
+            .then(literal("drinkTimeout").then(argument("drinkTimeout", time(1)).executes(c -> {
+                CONFIG.client.extra.autoOmen.drinkTimeout = getInteger(c, "drinkTimeout");
+                c.getSource().getEmbed()
+                    .title("DrinkTimeout Set");
+            })));
     }
 
     @Override
@@ -77,6 +84,7 @@ public class AutoOmenCommand extends Command {
             .addField("Mode", modeStr(CONFIG.client.extra.autoOmen.mode))
             .addField("Consume Full Omen Stack", toggleStr(CONFIG.client.extra.autoOmen.consumeFullOmenStack))
             .addField("Constant Mode Delay", CONFIG.client.extra.autoOmen.constantTicks + " ticks")
+            .addField("DrinkTimeout", CONFIG.client.extra.autoOmen.drinkTimeout + " ticks")
             .primaryColor();
     }
 

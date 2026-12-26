@@ -162,7 +162,7 @@ public class AutoOmen extends AbstractInventoryModule {
             .addInputExecutedListener(future -> {
                 debug("Drinking Omen");
                 isEating = true;
-                delay = 50;
+                delay = CONFIG.client.extra.autoOmen.drinkTimeout;
             });
     }
 
