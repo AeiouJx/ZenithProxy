@@ -74,7 +74,7 @@ public final class Config {
         public String bindAddress = "0.0.0.0";
         public boolean maxPlaytimeReconnect = false;
         public long maxPlaytimeReconnectMins = 1440;
-        public int defaultClientRenderDistance = 25;
+        public int defaultClientRenderDistance = 16;
         public final ClientTimeout timeout = new ClientTimeout();
         public final Ping ping = new Ping();
         public final ChatSigning chatSigning = new ChatSigning();
@@ -238,6 +238,10 @@ public final class Config {
                 public int itemSaverThreshold = 5;
                 public boolean preferSilkTouch = false;
                 public boolean mineProcessExitLavaGoal = true;
+                public boolean mineProcessLimitY = false;
+                public int mineProcessMaxY = 360;
+                public int mineProcessMinY = -128;
+                public final Set<String> mineProcessAvoidBiomes = new ObjectArraySet<>();
                 public final Set<String> acceptableThrowawayItems = new ObjectArraySet<>(new String[]{
                     ItemRegistry.DIRT.name(),
                     ItemRegistry.COBBLESTONE.name(),
@@ -708,6 +712,9 @@ public final class Config {
         public boolean chainBreakSpeed2b2tFix = true;
         public boolean entityPushing = true;
         public boolean botAutoExitBed = true;
+        public boolean pistonPushSim = true;
+        public double pistonPushSimMaxDistanceFromPlayer = 15;
+        public boolean botUseItemRequiresRightClickHold = true;
 
         public static final class PacketLog {
             public boolean enabled = false;
@@ -807,6 +814,7 @@ public final class Config {
             public boolean fullCommandsAcceptSlashCommands = true;
             public boolean fullCommandsRequireRegularWhitelist = true;
             public boolean fullCommandsServerCommands = true;
+            public boolean fullCommandsPrioritizeServerCommands = true;
             public boolean playerCamOnJoin = false;
             public boolean whitelistEnabled = true;
             public ArrayList<PlayerEntry> whitelist = new ArrayList<>();
@@ -912,6 +920,7 @@ public final class Config {
         public boolean enable = true;
         public boolean slashCommands = true;
         public boolean slashCommandsReplacesServerCommands = false;
+        public boolean prioritizeServerCommands = true;
         public boolean suggestions = true;
         public String prefix = "!";
         public boolean logToDiscord = true;

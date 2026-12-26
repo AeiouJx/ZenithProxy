@@ -22,4 +22,14 @@ public class ZenithViaConfig extends AbstractViaConfig {
     public RateLimitConfig getPacketSizeTrackerConfig() {
         return DEFAULT_RATE_LIMIT_CONFIG;
     }
+
+    @Override
+    public boolean ignore1_20_5To1_21_4ClickItems() {
+        return getBoolean("ignore-1_20_5-1_21_4-click-items", false);
+    }
+
+    @Override
+    public boolean isCheckForUpdates() {
+        return false;
+    }
 }
